@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright <2024> Palmate Technologies>
+# License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl) -->
+<odoo>
+
+    <record id="action_import_bank_file" model="ir.ui.view">
+        <field name="name">view.account.payment.form.uti</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='destination_journal_id']" position="after">
+                <field name="uti_number" readonly="1"/>
+                <field name="child_uti_number" readonly="1"/>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

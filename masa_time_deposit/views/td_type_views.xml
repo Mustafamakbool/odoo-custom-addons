@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_td_type_list" model="ir.ui.view">
+        <field name="name">td.type.list</field>
+        <field name="model">td.type</field>
+        <field name="arch" type="xml">
+            <tree string="TD Types">
+                <field name="name"/>
+                <field name="journal_id"/>
+                <field name="bank_account_id"/>
+                <field name="interest_account_id"/>
+                <field name="profit_account_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_td_type_form" model="ir.ui.view">
+        <field name="name">td.type.form</field>
+        <field name="model">td.type</field>
+        <field name="arch" type="xml">
+            <form string="TD Type">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Al Rajhi Bank"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="journal_id"/>
+                            <field name="bank_account_id"/>
+                            <field name="interest_account_id"/>
+                            <field name="profit_account_id"/>
+                        </group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_td_type" model="ir.actions.act_window">
+        <field name="name">TD Types</field>
+        <field name="res_model">td.type</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

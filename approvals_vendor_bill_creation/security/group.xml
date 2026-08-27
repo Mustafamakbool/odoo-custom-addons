@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="group_vendor_bill_notify" model="res.groups">
+            <field name="name">Vendor Bill Notification Group</field>
+        </record>
+    </data>
+</odoo>

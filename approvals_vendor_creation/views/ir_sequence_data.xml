@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <record id="seq_partner_t" model="ir.sequence">
+            <field name="name">res partner s</field>
+            <field name="code">res.partner</field>
+            <field name="prefix">V</field>
+            <field name="padding">4</field>
+        </record>
+
+
+
+
+    </data>
+</odoo>

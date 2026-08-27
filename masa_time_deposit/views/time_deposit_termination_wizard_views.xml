@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_time_deposit_termination_wizard_form" model="ir.ui.view">
+        <field name="name">time.deposit.termination.wizard.form</field>
+        <field name="model">time.deposit.termination.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Request Time Deposit Termination">
+                <p class="text-muted">
+                    This submits the termination for approval. It is executed only
+                    after an approver approves it — the requested type and date are
+                    saved and shown to the approver.
+                </p>
+                <group>
+                    <field name="time_deposit_id" invisible="1"/>
+                    <field name="termination_date"/>
+                    <field name="reason"/>
+                    <field name="comment"/>
+                </group>
+                <footer>
+                    <button name="action_confirm_with_interest" type="object"
+                            string="Submit With Interest" class="oe_highlight"/>
+                    <button name="action_confirm_without_interest" type="object"
+                            string="Submit Without Interest"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

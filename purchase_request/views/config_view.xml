@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="res_config_settings_view_form_inherit" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.purchase.budget.approve</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="purchase.res_config_settings_view_form_purchase"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@name='purchase_setting_container']" position="inside">
+                <setting string="Request - Budget Restriction" help="Implement a restriction on purchase request (PR) creation when the requested amount exceeds budget.">
+                    <field name="pr_restrict_budget"/>
+                </setting>
+                <setting string="Budgetary Position" help="Budgetary Position for all purchase orders.">
+
+                <field name="general_budget_id"/>
+                </setting>
+
+
+            </xpath>
+        </field>
+    </record>
+
+
+
+
+</odoo>

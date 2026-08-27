@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Line Manager list view -->
+    <record id="view_approval_request_tree_inherit_masa_manager_approver" model="ir.ui.view">
+        <field name="name">approval.request.tree.inherit.masa.dates</field>
+        <field name="model">approval.request</field>
+        <field name="inherit_id" ref="approvals.approval_request_view_tree"/>
+        <field name="arch" type="xml">
+            <field name="request_owner_id" position="after">
+                <field name="line_manager_approver"/>
+            </field>
+        </field>
+    </record>
+</odoo>

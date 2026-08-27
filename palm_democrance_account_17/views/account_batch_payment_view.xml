@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="view_batch_payment_tree_bank_ref" model="ir.ui.view">
+        <field name="name">view_batch_payment_tree_bank_ref</field>
+        <field name="model">account.batch.payment</field>
+        <field name="inherit_id" ref="account_batch_payment.view_batch_payment_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='journal_id']" position="after">
+                <field name="bank_ref_no" readonly="state != 'sent'" optional="show"/>
+                <field name="transactionid" readonly="state != 'draft'" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_batch_payment_form_bank_ref" model="ir.ui.view">
+        <field name="name">view.batch.payment.form.bank.ref</field>
+        <field name="model">account.batch.payment</field>
+        <field name="inherit_id" ref="account_batch_payment.view_batch_payment_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='journal_id']" position="after">
+                <field name="bank_ref_no" readonly="state != 'sent'"/>
+                <field name="transactionid" readonly="state != 'draft'"/>
+            </xpath>
+            <xpath expr="//field[@name='batch_type']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='payment_ids']/tree/field[@name='partner_id']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//field[@name='payment_ids']/tree/field[@name='partner_id']" position="after">
+                <field name="beneficiary_name" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_account_batch_payment_list_bank_rec_widget_trans_id" model="ir.ui.view">
+        <field name="name">view.account.batch.payment.list.bank.rec.widget.trans.id</field>
+        <field name="model">account.batch.payment</field>
+        <field name="inherit_id" ref="account_accountant_batch_payment.view_account_batch_payment_list_bank_rec_widget"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="bank_ref_no" optional="hide" readonly="state != 'sent'"/>
+                <field name="transactionid" optional="show" readonly="state != 'draft'"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

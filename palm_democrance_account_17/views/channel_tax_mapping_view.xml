@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="view_tree_channel_tax_mapping" model="ir.ui.view">
+        <field name="name">channel.tax.mapping.tree</field>
+        <field name="model">channel.tax.mapping</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="channel_doc_id"/>
+                <field name="odoo_id"/>
+                <field name="channel_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_form_channel_tax_mapping" model="ir.ui.view">
+        <field name="name">channel.tax.mapping.form</field>
+        <field name="model">channel.tax.mapping</field>
+        <field name="arch" type="xml">
+            <form>
+                <header></header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button"
+                                name="action_open_feed"
+                                string="Feed"
+                                type="object"
+                                icon="fa-book"/>
+                        <button class="oe_stat_button"
+                                name="action_open_odoo_record"
+                                string="Tax"
+                                type="object"
+                                icon="fa-user"/>
+
+                    </div>
+                <group>
+                    <group>
+                        <field name="name"/>
+                        <field name="channel_id"/>
+                        <field name="odoo_id"/>
+                    </group>
+                    <group>
+                        <field name="channel_doc_id"/>
+                        <field name="feed_id"/>
+                    </group>
+                </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_channel_tax_mapping" model="ir.actions.act_window">
+        <field name="name">Tax Mappings</field>
+        <field name="res_model">channel.tax.mapping</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_channel_tax_mapping" name="Tax" parent="palm_democrance_base_17.menu_mappings"
+              action="action_channel_tax_mapping" sequence="31"/>
+
+</odoo>

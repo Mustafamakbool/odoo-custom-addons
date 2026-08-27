@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_td_dashboard" model="ir.actions.client">
+        <field name="name">Dashboard</field>
+        <field name="tag">td_dashboard</field>
+    </record>
+
+    <!-- Parent section "Time Deposit" holding Dashboard + the list -->
+    <menuitem id="menu_td_section"
+              name="Time Deposit"
+              parent="masa_time_deposit.menu_time_deposit_root"
+              sequence="1"
+              groups="masa_time_deposit.group_time_deposit_user,masa_time_deposit.group_time_deposit_manager,masa_time_deposit.group_time_deposit_approver"/>
+
+    <!-- Dashboard: first item under the section (default landing) -->
+    <menuitem id="menu_td_dashboard"
+              name="Dashboard"
+              parent="menu_td_section"
+              action="action_td_dashboard"
+              sequence="1"
+              groups="masa_time_deposit.group_time_deposit_user,masa_time_deposit.group_time_deposit_manager,masa_time_deposit.group_time_deposit_approver"/>
+
+    <!-- Reparent the existing Time Deposits list under the section, after Dashboard -->
+    <menuitem id="masa_time_deposit.menu_time_deposit_main"
+              name="Time Deposits"
+              parent="menu_td_section"
+              sequence="2"/>
+</odoo>

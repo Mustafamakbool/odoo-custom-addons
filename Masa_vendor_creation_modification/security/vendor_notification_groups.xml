@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="module_category_vendor_notification" model="ir.module.category">
+        <field name="name">Vendor Creation Notification</field>
+        <field name="description">Controls who receives vendor creation notification emails.</field>
+        <field name="sequence">50</field>
+    </record>
+
+    <record id="group_vendor_creation_grc_notification" model="res.groups">
+        <field name="name">GRC/Data Team - Vendor Creation Notification</field>
+        <field name="category_id" ref="module_category_vendor_notification"/>
+        <field name="comment">
+            Users in this group receive an email notification whenever a new
+            vendor is created in the system (via Approval or On The Fly).
+        </field>
+    </record>
+</odoo>

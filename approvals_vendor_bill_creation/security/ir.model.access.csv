@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_purchase_req_account_move.group_user,account.move Internal User,account.model_account_move,base.group_user,1,0,0,0
+access_purchase_req_account_move_line.group_user,account.move.line Internal User,account.model_account_move_line,base.group_user,1,0,0,0

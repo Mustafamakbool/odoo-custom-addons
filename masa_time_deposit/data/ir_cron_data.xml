@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ir_cron_time_deposit_check_completed" model="ir.cron">
+        <field name="name">Time Deposit: Check Completed</field>
+        <field name="model_id" ref="model_time_deposit"/>
+        <field name="state">code</field>
+        <field name="code">model.action_check_completed()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active">True</field>
+    </record>
+</odoo>

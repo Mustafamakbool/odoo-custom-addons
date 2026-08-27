@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright <2024> Palmate Technologies>
+# License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl) -->
+<odoo>
+
+    <record id="view_import_bank_excel_wizard" model="ir.ui.view">
+        <field name="name">import.bank.excel.wizard.form</field>
+        <field name="model">import.bank.file</field>
+        <field name="arch" type="xml">
+            <form string="Import Reconciliation File">
+                <span class="o_form_label">Expected columns in file:</span><br/>
+                <span>Column D for Amount</span><br/>
+                <span>Column E for Transaction Reference</span><br/>
+                <span>Column K for UTI</span><br/>
+                <span>Column L for Child UTI</span><br/>
+                <span>Column M for Status</span>
+                <separator string="Import file:"/>
+                <group>
+                    <field name="file" widget="binary"  filename="file_name"/>
+                    <field name="file_name" invisible="1"/>
+                </group>
+                <footer>
+                    <button string="Import" type="object" name="import_file" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

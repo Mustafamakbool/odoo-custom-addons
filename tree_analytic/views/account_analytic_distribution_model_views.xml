@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ===== Analytic Distribution Model Views ===== -->
+
+    <record id="analytic_distribution_model_tree_inherit" model="ir.ui.view">
+        <field name="name">account.analytic.distribution.model.tree.inherit</field>
+        <field name="model">account.analytic.distribution.model</field>
+        <field name="inherit_id" ref="analytic.account_analytic_distribution_model_tree_view"/>
+        <field name="arch" type="xml">
+            <field name="partner_id" position="before">
+                <field name="department_id" string="Department" optional="show"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="analytic_distribution_model_form_inherit" model="ir.ui.view">
+        <field name="name">account.analytic.distribution.model.form.inherit</field>
+        <field name="model">account.analytic.distribution.model</field>
+        <field name="inherit_id" ref="analytic.account_analytic_distribution_model_form_view"/>
+        <field name="arch" type="xml">
+            <field name="partner_id" position="before">
+                <field name="department_id" string="Department"/>
+            </field>
+        </field>
+    </record>
+
+    <!-- ===== Vendor Bill Lines - Department field after Account ===== -->
+
+    <record id="account_move_form_inherit_department" model="ir.ui.view">
+        <field name="name">account.move.form.inherit.department</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='invoice_line_ids']//field[@name='account_id']" position="after">
+                <field name="department_id" string="Department" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

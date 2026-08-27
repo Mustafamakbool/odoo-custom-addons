@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!-- Form -->
+    <record id="view_form_approval_request" model="ir.ui.view">
+        <field name="name">approval.request.inherited.form.vendor</field>
+        <field name="model">approval.request</field>
+        <field name="inherit_id" ref="approvals.approval_request_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='category_id']" position="replace">
+                <field name="category_id" readonly="request_status != 'new'" force_save="1" options="{'no_create_edit': True, 'no_create': True, 'no_open': True}"/>
+            </xpath>
+            <xpath expr="//header/button[@name='action_cancel']" position="replace">
+                <button name="action_cancel" string="Cancel" type="object"
+                        invisible="request_status in ['new', 'cancel']" data-hotkey="x"/>
+            </xpath>
+            <xpath expr="//header/button[@name='action_draft']" position="replace">
+                <button name="action_draft" string="Back To Draft" type="object"
+                        invisible="request_status != 'cancel'" data-hotkey="w"/>
+            </xpath>
+            <xpath expr="//field[@name='approver_ids']" position="attributes">
+                <attribute name="force_save">1</attribute>
+                <attribute name="readonly">1</attribute>
+            </xpath>
+
+            <field name="reference" position="replace">
+                <field name="reference" invisible="has_reference == 'no' or approval_type=='vendor_bill'" required="has_reference == 'required'"/>
+                <field name="reference" invisible="has_reference == 'no' or approval_type!='vendor_bill'" required="has_reference == 'required'"
+                       string="Supplier Reference" readonly="request_status != 'new'"/>
+            </field>
+
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <!--                <field name="has_vendor_bill_creation" invisible="1"/>-->
+                <!--                <field name="vendor_bill_id" invisible="has_vendor_bill_creation == 'no' or not vendor_bill_id" readonly="1"/>-->
+                <field name="purchase_request_id" readonly="request_status != 'new'" invisible="approval_type != 'vendor_bill'" options="{'no_create_edit': True, 'no_create': True}"/>
+                <field name="purchase_request_department_id" invisible="1"/>
+                <field name="request_purchase_order_ids" invisible="1"/>
+                <field name="purchase_order_id" invisible="approval_type != 'vendor_bill'" options="{'no_create_edit': True, 'no_create': True}" readonly="request_status != 'new'"/>
+                <field name="vendor_bill_id" invisible="not vendor_bill_id" readonly="1" options="{'no_create_edit': True, 'no_create': True}"/>
+                <!--                <field name="vendor_bill_line_ids" invisible="has_vendor_bill_creation == 'no'" readonly="request_status != 'new'" string="Items">-->
+                <!--                    <tree editable="bottom">-->
+                <!--                        <field name="product_id" required="1"/>-->
+                <!--                        <field name="qty" />-->
+                <!--                        <field name="price"/>-->
+                <!--                    </tree>-->
+                <!--                </field>-->
+
+            </xpath>
+<!--            <xpath expr="//button[@name='action_confirm']" position="replace">-->
+<!--                <button name="action_confirm" string="Submit" type="object" invisible="request_status != 'new'" class="btn-primary" data-hotkey="q"/>-->
+<!--            </xpath>-->
+            <xpath expr="//button[@name='action_confirm']" position="after">
+                <button name="action_create_vendor_bill" type="object" string="Create Vendor Bill" class="btn-primary"
+                        data-hotkey="g" invisible="approval_type != 'vendor_bill' or request_status != 'approved' or vendor_bill_id"/>
+            </xpath>
+
+            <xpath expr="//field[@name='product_line_ids']" position="after">
+                <group>
+                    <group class="oe_subtotal_footer">
+                        <field name="vendor_bill_line_total" string="Total"/>
+                    </group>
+                </group>
+            </xpath>
+
+        </field>
+    </record>
+
+    <record id="approval_request_view_tree_bill" model="ir.ui.view">
+        <field name="name">approval.request.view.tree.bill</field>
+        <field name="model">approval.request</field>
+        <field name="inherit_id" ref="approvals.approval_request_view_tree"/>
+        <field name="arch" type="xml">
+            <field name="request_owner_id" position="after">
+                <field name="approval_type" optional="hide"/>
+                <field name="request_status" optional="show"/>
+                <field name="reference" invisible="approval_type != 'vendor_bill'" string="Supplier Reference" optional="show"/>
+                <field name="purchase_order_id" invisible="approval_type != 'vendor_bill'" options="{'no_create_edit': True, 'no_create': True, 'no_open': True}" optional="hide"/>
+                <field name="vendor_id" invisible="approval_type != 'vendor_bill'" options="{'no_create_edit': True, 'no_create': True, 'no_open': True}" optional="show"/>
+                <field name="vendor_bill_line_total" string="Total" invisible="approval_type != 'vendor_bill'"
+                       force_save="1" options="{'no_create_edit': True, 'no_create': True, 'no_open': True}" optional="show"/>
+                <field name="vendor_bill_id" invisible="approval_type != 'vendor_bill'" options="{'no_create_edit': True, 'no_create': True, 'no_open': True}" optional="show"/>
+                <field name="currency_id" column_invisible="1" optional="show"/>
+            </field>
+            <field name="activity_ids" position="before">
+                <field name="payment_state"/>
+            </field>
+        </field>
+
+    </record>
+
+</odoo>

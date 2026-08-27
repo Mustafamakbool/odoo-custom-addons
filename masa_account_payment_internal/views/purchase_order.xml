@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_reduce_po_amount" model="ir.actions.server">
+        <field name="name">Reduce PO Amount</field>
+        <field name="model_id" ref="purchase.model_purchase_order"/>
+        <field name="binding_model_id" ref="purchase.model_purchase_order"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="state">code</field>
+        <field name="groups_id" eval="[(4, ref('masa_purchase_reduce_amount.group_purchase_reduce_amount'))]"/>
+        <field name="code">action = record.action_reduce_amount()</field>
+        <field name="state">code</field>
+
+
+    </record>
+
+    <record id="view_purchase_reduce_po_amount" model="ir.ui.view">
+        <field name="name">purchase.order.form.pr.inherit</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+          <xpath expr="//header/button[@name='action_rfq_send']" position="after">
+              <field name="is_reduce" invisible="1"/>
+              <field name="is_change_price" invisible="1"/>
+              <button name="action_reduce_amount" invisible="state=='draft'" string="Reduce PO Amount" type="object" groups="masa_purchase_reduce_amount.group_purchase_reduce_amount"/>
+              <button name="action_approve_update_price" invisible="is_change_price" string="Approve Changed Price" type="object" groups="masa_purchase_reduce_amount.group_purchase_reduce_amount"/>
+          </xpath>
+        </field>
+    </record>
+
+
+</odoo>

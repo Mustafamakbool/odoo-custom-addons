@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_form_crm_partner_feed" model="ir.ui.view">
+        <field name="name">feed.partner.view.form.inherit</field>
+        <field name="model">partner.feed</field>
+        <field name="inherit_id" ref="palm_democrance_base_17.view_form_partner_feed"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/group[2]" position="after">
+                <separator string="CRM Customer Information" name="crm"/>
+                <group>
+                    <group string="Personal">
+                        <field name="iqama_number"/>
+                        <field name="dob"/>
+                        <field name="gender"/>
+                        <field name="marital_status"/>
+                        <field name="annual_income"/>
+                        <field name="aml_check"/>
+                        <field name="occupation"/>
+                        <field name="employment_type"/>
+                        <field name="customer_type_1"/>
+                        <field name="customer_type_2"/>
+                        <field name="loyalty_type"/>
+                    </group>
+                    <group string="Address">
+                        <!--field name="nationality_country_id"/-->
+                        <field name="nationality_country"/>
+                        
+                        <field name="national_address"/>
+                    </group>
+                    <group string="Other">
+                        <field name="previous_insurance_company"/>
+                        <field name="creation_date"/>
+                        <field name="num_of_vehicles"/>
+                        <field name="num_of_motor_policies"/>
+                        <field name="num_of_motor_claims"/>
+                    </group>
+                    <group string="Advanced">
+                        <field name="vip"/>
+                        <field name="blacklist"/>
+                        <field name="pep"/>
+                        <field name="last_login_date"/>
+                        <field name="otp_login_details_date"/>
+                        <field name="otp_login_details_success"/>
+                    </group>
+                    <group string="Bank Information">
+                        <field name="beneficiary_name"/>
+                        <field name="beneficiary_bank"/>
+                        <field name="beneficiary_bank_code"/>
+                        <field name="beneficiary_account_name"/>
+                        <field name="beneficiary_iban"/>
+                    </group>
+                 
+                </group>
+                <group string="Technical Notes">
+                       
+                        <field name="technical_note"/>
+                       
+                    </group>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

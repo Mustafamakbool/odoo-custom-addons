@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mail_template_new_vendor" model="mail.template">
+        <field name="name">New Vendor Notification - GRC/Data Team</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="subject">New Vendor Created: {{ object.name }}</field>
+        <field name="auto_delete" eval="True"/>
+        <field name="email_layout_xmlid">mail.mail_notification_light</field>
+        <field name="body_html" type="html">
+            <div style="margin: 0px; padding: 0px; font-size: 13px;">
+                <p>A new vendor has been created in the system and requires your attention.</p>
+                <table border="0" cellpadding="0" cellspacing="0" style="margin: 16px 0;">
+                    <tr>
+                        <td style="border-radius: 3px; background-color: #875A7B; text-align: center;">
+                            <a t-att-href="object.get_base_url() + '/web#id=%d&amp;model=res.partner&amp;view_type=form' % object.id"
+                               style="padding: 8px 16px; display: inline-block; text-decoration: none; color: #ffffff; font-weight: 600;">
+                                View Vendor
+                            </a>
+                        </td>
+                    </tr>
+                </table>
+                <p>
+                    Vendor Name: <strong t-out="object.name">Vendor Name</strong><br/>
+                    Created On: <span t-out="object.create_date">2026-01-01</span>
+                </p>
+            </div>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="view_search_account_move_feed" model="ir.ui.view">
+        <field name="name">view.search.account.move.feed</field>
+        <field name="model">account.move.feed</field>
+        <field name="arch" type="xml">
+            <search string="Account Move Feeds">
+                <field name="name" string="Name" filter_domain="['|','|', ('name', 'ilike', self), ('policy_no', 'ilike', self), ('channel_doc_id', 'ilike', self)]"/>
+                <field name="channel_doc_id" string="Core Reference Number"/>
+                <field name="partner_channel_doc_id" string="Partner Core Reference Number"/>
+                <separator/>
+                <group expand="1" string="Group By">
+                    <filter string="Policy No" name="policy_no" context="{'group_by':'policy_no'}"/>
+                    <filter string="Partner Core Reference Number" name="partner_channel_doc_id" context="{'group_by':'partner_channel_doc_id'}"/>
+                    <filter string="State" name="state" context="{'group_by':'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+
+    <record id="view_tree_account_move_feed" model="ir.ui.view">
+        <field name="name">account.move.feed.tree</field>
+        <field name="model">account.move.feed</field>
+        <field name="arch" type="xml">
+            <tree string="Account Move Feeds" decoration-info="state == 'draft'" create="false">
+                <field name="name" optional="show"/>
+                <field name="policy_no" optional="show"/>
+                <field name="document_type" optional="show"/>
+                <field name="channel_doc_id" optional="show"/>
+                <field name="channel_id" optional="show"/>
+                <field name="submit_date" optional="hide"/>
+                <field name="partner_name" optional="show"/>
+                <field name="payment_reference" optional="hide"/>
+                <field name="payment_mode" optional="hide"/>
+                <field name="transaction_type" optional="show"/>
+                <field name="state" widget="badge" decoration-info="state == 'draft'" decoration-success="state == 'done'" optional="show"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_form_account_move_feed" model="ir.ui.view">
+        <field name="name">account.move.feed.form</field>
+        <field name="model">account.move.feed</field>
+        <field name="arch" type="xml">
+            <form string="Account Move Feed" create="0" write="0">
+                <header>
+                    <button name="action_process" id="action_confirm" data-hotkey="q"
+                        string="Process" class="btn-primary" type="object" invisible="state in ('done', 'error', 'cancel')"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state in ['done']" data-hotkey="x"/>
+
+                    <field name="state" widget="statusbar" statusbar_visible="draft,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button"
+                                name="action_open_account_move"
+                                string="Account Move"
+                                type="object"
+                                icon="fa-book"/>
+                        <button class="oe_stat_button"
+                                name="action_open_account_move_mapping"
+                                string="Mapping"
+                                type="object"
+                                icon="fa-user"/>
+                    </div>
+                    <group name="basic" >
+                        <group string="General">
+                            <field name="channel_id" readonly="1"/>
+                        </group>
+                        <group string="other">
+                            <field name="channel_doc_id" readonly="1"/>
+                            <field name="reversal_channel_doc_id" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Document">
+                            <group>
+                                <group>
+                                    <field name="name"/>
+                                    <field name="policy_no"/>
+                                    <field name="transaction_no"/>
+                                    <field name="document_type"/>
+                                    <field name="amount"/>
+                                    <field name="currency"/>
+                                    <field name="comm_sales_channel"/>
+                                    <field name="comm_source"/>
+                                </group>
+                                <group>
+                                    <field name="submit_date"/>
+                                    <field name="payment_reference"/>
+                                    <field name="pay_collection_account"/>
+                                    <field name="payment_mode"/>
+                                    <field name="transaction_type"/>
+                                    <field name="approve_state"/>
+                                    <field name="comment"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Partner">
+                            <group>
+                                <group>
+                                    <field name="partner_channel_doc_id"/>
+                                    <field name="customer_type_1" string="Type"/>
+                                    <field name="customer_type_2" string="Type of Entity"/>
+                                    <field name="partner_name"/>
+                                    <field name="partner_email" string="Email"/>
+                                    <field name="partner_nation_code" string="Nation Code"/>
+                                    <field name="partner_phone" string="Phone"/>
+                                    <field name="partner_mobile" string="Mobile"/>
+                                    <field name="partner_id_type"/>
+                                    <field name="partner_id_number" string="ID Number"/>
+                                    <field name="partner_company_registry"/>
+                                </group>
+                                <group>
+                                    <field name="partner_address_type" string="Address Type"/>
+                                    <field name="partner_additional_number" string="Additional Number"/>
+                                    <field name="partner_building_number" string="Building Number"/>
+                                    <field name="partner_street" string="Street"/>
+                                    <field name="partner_city" string="City"/>
+                                    <field name="partner_district" string="District"/>
+                                    <field name="partner_zip" string="Zip"/>
+                                    <field name="partner_state" string="State"/>
+<!--                                    <field name="partner_country_code" string="Country Code"/>-->
+                                    <field name="partner_iban" string="IBAN"/>
+                                    <field name="partner_bank_name" string="Bank Name"/>
+                                    <field name="partner_bank_code"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="G1 Attrs Lines">
+                            <field name="g1_attrs_lines">
+                                <tree>
+                                    <field name="g1_attrs_amount" optional="show"/>
+                                    <field name="g1_attrs_seg1" optional="show"/>
+                                    <field name="g1_attrs_seg2" optional="show"/>
+                                    <field name="g1_attrs_seg3" optional="show"/>
+                                    <field name="g1_attrs_seg4" optional="show"/>
+                                    <field name="g1_attrs_seg5" optional="show"/>
+                                    <field name="g1_attrs_seg6" optional="show"/>
+                                    <field name="g1_attrs_seg7" optional="show"/>
+                                    <field name="type" optional="show"/>
+                                    <field name="g1_attrs_seg10" optional="hide"/>
+                                    <field name="g1_attrs_seg12" optional="hide"/>
+                                    <field name="g1_attrs_seg15" optional="show"/>
+                                </tree>
+                                <form>
+                                    <group>
+                                        <group>
+                                            <field name="g1_attrs_amount"/>
+                                        </group>
+                                        <group> </group>
+                                    </group>
+                                    <group>
+                                        <group>
+                                            <field name="g1_attrs_seg1"/>
+                                            <field name="g1_attrs_seg2"/>
+                                            <field name="g1_attrs_seg3"/>
+                                            <field name="g1_attrs_seg4"/>
+                                            <field name="g1_attrs_seg5"/>
+                                            <field name="g1_attrs_seg6"/>
+                                            <field name="g1_attrs_seg7"/>
+                                            <field name="g1_attrs_seg8"/>
+                                        </group>
+                                        <group>
+                                            <field name="g1_attrs_seg9"/>
+                                            <field name="g1_attrs_seg10"/>
+                                            <field name="g1_attrs_seg11"/>
+                                            <field name="g1_attrs_seg12"/>
+                                            <field name="g1_attrs_seg13"/>
+                                            <field name="g1_attrs_seg14"/>
+                                            <field name="g1_attrs_seg15"/>
+                                            <field name="g1_attrs_seg16"/>
+                                            <field name="type"/>
+                                        </group>
+                                    </group>
+                                </form>
+                            </field>
+
+                        </page>
+                        <page string="Tax">
+                            <group>
+                                <group>
+                                    <field name="tax_channel_doc_id"/>
+                                    <field name="tax_name"/>
+                                    <field name="type_tax_use"/>
+
+                                </group>
+                                <group>
+                                    <field name="tax_rate"/>
+                                    <field name="tax_price_include"/>
+
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+
+            </form>
+        </field>
+    </record>
+
+
+    <record id="action_account_move_feed" model="ir.actions.act_window">
+        <field name="name">Account Move Feeds</field>
+        <field name="res_model">account.move.feed</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+</odoo>

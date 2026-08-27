@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_masa_company_access_rule_admin,masa.company.access.rule.admin,model_masa_company_access_rule,base.group_system,1,1,1,1
+access_masa_company_access_rule_line_admin,masa.company.access.rule.line.admin,model_masa_company_access_rule_line,base.group_system,1,1,1,1

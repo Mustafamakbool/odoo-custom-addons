@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <!-- Form -->
+    <record id="view_form_approval_request" model="ir.ui.view">
+        <field name="name">approval.request.inherited.form.vendor</field>
+        <field name="model">approval.request</field>
+        <field name="inherit_id" ref="approvals.approval_request_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="has_vendor_creation" invisible="1"/>
+                <field name="partner_name" invisible="has_vendor_creation == 'no'" readonly="request_status != 'new'" required="has_vendor_creation == 'required'"/>
+                <field name="partner_name_ar" invisible="has_vendor_creation == 'no'" readonly="request_status != 'new'" required="0"/>
+                <field name="IBAN" invisible="has_vendor_creation == 'no'" readonly="request_status != 'new'" required="has_vendor_creation == 'required'"/>
+
+                <label for="street" string="Address" invisible="has_vendor_creation == 'no'"/>
+                <div class="o_address_format" invisible="has_vendor_creation == 'no'">
+                    <field name="street" placeholder="Street..." class="o_address_street" readonly="request_status != 'new'" />
+                    <field name="street2" placeholder="Street 2..." class="o_address_street" readonly="request_status != 'new'" />
+                    <field name="city" placeholder="City" class="o_address_city" readonly="request_status != 'new'" />
+                    <field name="state_id" class="o_address_state" placeholder="State" options='{"no_open": True}'  readonly="request_status != 'new'"/>
+                    <field name="zip" placeholder="ZIP" class="o_address_zip" readonly="request_status != 'new'" />
+                    <field name="country_id" placeholder="Country" class="o_address_country" options='{"no_open": True, "no_create": True}' readonly="request_status != 'new'" required="has_vendor_creation == 'required'"/>
+                </div>
+
+                <field name="vat" invisible="has_vendor_creation == 'no'" readonly="request_status != 'new'" required="0"/>
+                <field name="saudi_registration" invisible="has_vendor_creation == 'no'" readonly="request_status != 'new'" required="has_vendor_creation == 'required'"/>
+                <field name="expired_date" invisible="has_vendor_creation == 'no'" required="saudi_registration"/>
+                <field name="license_expired_date" invisible="has_vendor_creation == 'no'" />
+                <field name="cr_number"  required="saudi_registration == True and has_vendor_creation == 'required'" invisible="has_vendor_creation != 'required'"/>
+            </xpath>
+            <xpath expr="//field[@name='company_id']" position="after">
+                <field name="phone" widget="phone" invisible="has_vendor_creation == 'no'" readonly="request_status != 'new'" required="0"/>
+                <field name="mobile" widget="phone" invisible="has_vendor_creation == 'no'" readonly="request_status != 'new'" required="0"/>
+                <field name="email" widget="email" invisible="has_vendor_creation == 'no'" readonly="request_status != 'new'" required="has_vendor_creation == 'required'"/>
+                <field name="website" widget="url" invisible="has_vendor_creation == 'no'" readonly="request_status != 'new'" required="0"/>
+                <field name="tag_category_id" widget="many2many_tags" invisible="has_vendor_creation == 'no'" readonly="request_status != 'new'" required="0"/>
+            </xpath>
+            <xpath expr="//button[@name='action_confirm']" position="after">
+                <button name="action_create_vendor" type="object" string="Create Vendor" class="btn-primary" data-hotkey="g" invisible="approval_type != 'vendor' or request_status != 'approved' or partner_id"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

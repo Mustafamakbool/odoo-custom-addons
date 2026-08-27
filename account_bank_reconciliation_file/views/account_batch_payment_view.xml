@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright <2024> Palmate Technologies>
+# License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl) -->
+<odoo>
+
+    <!--    <record id="action_import_bank_file_wizard" model="ir.actions.act_window">-->
+    <!--        <field name="name">Import Bank File</field>-->
+    <!--        <field name="res_model">import.bank.file</field>-->
+    <!--        <field name="view_mode">form</field>-->
+    <!--        <field name="target">new</field>-->
+    <!--    </record>-->
+
+
+    <!--    <record id="print_proforma_invoice_wizard" model="ir.actions.act_window">-->
+    <!--        <field name="name">Import Bank File</field>-->
+    <!--        <field name="type">ir.actions.act_window</field>-->
+    <!--        <field name="res_model">import.bank.file</field>-->
+    <!--        <field name="view_mode">form</field>-->
+    <!--        <field name="target">new</field>-->
+    <!--        <field name="binding_model_id" ref="account_batch_payment.model_account_batch_payment"/>-->
+    <!--        <field name="binding_view_types">form</field>-->
+    <!--    </record>-->
+
+
+    <record id="view_batch_payment_form_bank_file" model="ir.ui.view">
+        <field name="name">view.batch.payment.form.bank.file</field>
+        <field name="model">account.batch.payment</field>
+        <field name="inherit_id" ref="account_batch_payment.view_batch_payment_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='print_batch_payment']" position="after">
+                <field name="is_file_imported" invisible="1"/>
+                <button name="button_import_bank_file" class="oe_highlight" string="Import File"
+                        type="object" invisible="state != 'sent'"/>
+                <button name="reconcile_batch_payments" class="btn btn-success" string="Reconcile Payments"
+                        type="object" invisible="state != 'sent' or not is_file_imported"/>
+                <button name="action_fix_matched_payments" class="btn btn-warning" string="Fix Matched Payments"
+                        type="object" invisible="state == 'reconciled'"
+                        confirm="This will reset the already-matched payments to draft, post them again and re-link them to their bills. Continue?"/>
+            </xpath>
+            <xpath expr="//field[@name='payment_ids']//tree" position="attributes">
+                <attribute name="decoration-success">is_matched and is_move_sent</attribute>
+                <attribute name="decoration-danger">not (is_matched and is_move_sent)</attribute>
+            </xpath>
+            <xpath expr="//page[@name='batch_content']" position="after">
+                <page string="Reconciled Payments" name="reconciled_batch_content">
+                    <field name="reconciled_payment_ids" readonly="1" widget="many2many" options="{'no_create': True, 'no_create_edit':True, 'no_open': True}">
+                        <tree string="Payments" decoration-muted="state == 'draft'"
+                              decoration-success="is_matched and is_move_sent" create="false">
+                            <field name="name"/>
+                            <field name="date" readonly="state in ['cancel', 'posted']"/>
+                            <field name="partner_id"/>
+                            <field name="ref"/>
+                            <field name="payment_method_name" optional="hide" string="Payment method"/>
+                            <field name="amount_signed" sum="Total" string="Amount"/>
+                            <field name="currency_id" column_invisible="True"/>
+                            <field name="state" column_invisible="True"/>
+                            <field name="payment_method_id" column_invisible="True"/>
+                            <field name="is_matched" column_invisible="1"/>
+                            <field name="is_move_sent" column_invisible="1"/>
+                        </tree>
+                    </field>
+                </page>
+            </xpath>
+            <xpath expr="//field[@name='payment_ids']//field[@name='name']" position="before">
+                <field name="is_matched" column_invisible="1"/>
+                <field name="is_move_sent" column_invisible="1"/>
+            </xpath>
+
+
+        </field>
+    </record>
+
+</odoo>

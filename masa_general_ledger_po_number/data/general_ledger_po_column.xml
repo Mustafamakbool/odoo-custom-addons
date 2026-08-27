@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Add "PO Number" column to the General Ledger report.
+        The column is linked to the expression_label 'po_number'
+        which is populated by the Python handler override.
+    -->
+    <record id="general_ledger_report_column_po_number" model="account.report.column">
+        <field name="report_id" ref="account_reports.general_ledger_report"/>
+        <field name="name">PO Number</field>
+        <field name="expression_label">po_number</field>
+        <field name="sequence">1</field>
+        <field name="figure_type">string</field>
+        <field name="blank_if_zero" eval="False"/>
+    </record>
+</odoo>

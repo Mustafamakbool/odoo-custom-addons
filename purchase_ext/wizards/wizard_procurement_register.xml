@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="procurement_register_wizard_form_view" model="ir.ui.view">
+            <field name="name">procurement.register.wizard.form</field>
+            <field name="model">procurement.register.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Procurement Register Report">
+                    <group>
+                        <field name="start_date"/>
+                        <field name="end_date"/>
+                    </group>
+                    <group colspan="2" >
+                        <field name="excel_file" filename="file_name" string="Download Excel Report"/>
+                    </group>
+                    <footer>
+                        <button name="generate_excel_report" string="Generate Excel Report" type="object"
+                                class="btn-primary"/>
+                        <button string="Cancel" class="btn-default" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_procurement_register_detail" model="ir.actions.act_window">
+            <field name="name">Procurement Register</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">procurement.register.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <field name="context">{}</field>
+        </record>
+
+        <menuitem
+                id="menu_procurement_register_detail"
+                name="Procurement Register"
+                action="purchase_ext.action_procurement_register_detail"
+                parent="purchase.purchase_report_main"
+        />
+    </data>
+</odoo>

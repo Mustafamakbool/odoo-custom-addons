@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <!-- Form -->
+    <record id="view_approval_request_view_form_palm" model="ir.ui.view">
+        <field name="name">hr.approval_request_view_form.amount</field>
+        <field name="model">approval.request</field>
+        <field name="inherit_id" ref="approvals.approval_request_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='request_details']/field[@name='amount']" position="replace">
+                <field name="amount" invisible="has_amount == 'no'" readonly="1" required="has_amount == 'required'"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="approval_request_view_tree_requester_status" model="ir.ui.view">
+        <field name="name">approval.request.view.tree.status</field>
+        <field name="model">approval.request</field>
+        <field name="inherit_id" ref="approvals.approval_request_view_tree"/>
+        <field name="arch" type="xml">
+            <field name="category_id" position="after">
+                <field name="approver_status"/>
+            </field>
+        </field>
+    </record>
+<!--    Tree view-->
+    <record id="approval_product_line_view_tree_inherit_payment" model="ir.ui.view">
+        <field name="name">approval.product.line.view.tree.inherit</field>
+        <field name="model">approval.product.line</field>
+        <field name="inherit_id" ref="approvals.approval_product_line_view_tree"/>
+        <field name="arch" type="xml">
+<!--             <xpath expr="//field[@name='amount']" position="attributes">-->
+<!--                 <attribute name="readonly">1</attribute>-->
+<!--             </xpath>-->
+            <xpath expr="//field[@name='quantity']" position="after">
+                <field name="total_to_pay"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

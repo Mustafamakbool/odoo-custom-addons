@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="wizard_alternate_approver_form_view" model="ir.ui.view">
+        <field name="name">wizard.alternate.approver.form</field>
+        <field name="model">wizard.alternate.approver</field>
+        <field name="arch" type="xml">
+            <form string="Alternate Approver Wizard">
+                <sheet>
+                    <group>
+                        <field name="user_id" readonly="1"/>
+                        <field name="remove_alternate_approver"/>
+                        <field name="alternate_approver_user_id" invisible="remove_alternate_approver == True" domain="[('active', '=', True)]"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button string="Save" name="update_alternate_approver" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_wizard_alternate_approver" model="ir.actions.act_window">
+        <field name="name">Alternate Approver</field>
+        <field name="res_model">wizard.alternate.approver</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="view_id" ref="wizard_alternate_approver_form_view"/>
+    </record>
+
+
+
+</odoo>

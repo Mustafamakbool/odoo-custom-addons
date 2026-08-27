@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Standalone Purchase Request Lines list -->
+    <record id="purchase_request_line_tree_inherit_department" model="ir.ui.view">
+        <field name="name">purchase.request.line.tree.inherit.department</field>
+        <field name="model">purchase.request.line</field>
+        <field name="inherit_id" ref="purchase_request.purchase_request_line_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="department_id"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Lines tree embedded in the Purchase Request form -->
+    <record id="purchase_request_form_inherit_department" model="ir.ui.view">
+        <field name="name">purchase.request.form.inherit.department</field>
+        <field name="model">purchase.request</field>
+        <field name="inherit_id" ref="purchase_request.view_purchase_request_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='line_ids']/tree/field[@name='name']" position="after">
+                <field name="department_id"/>
+            </xpath>
+            <xpath expr="//field[@name='line_ids']/tree/field[@name='department_id']" position="after">
+                <field name="account_id"/>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

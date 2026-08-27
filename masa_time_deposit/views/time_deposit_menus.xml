@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_time_deposit_root" name="Time Deposits" sequence="60"
+              web_icon="masa_time_deposit,static/description/icon.png"
+              groups="masa_time_deposit.group_time_deposit_user,masa_time_deposit.group_time_deposit_manager,masa_time_deposit.group_time_deposit_approver,masa_time_deposit.group_time_deposit_autopost"/>
+    <menuitem id="menu_time_deposit_main" name="Time Deposits"
+              parent="menu_time_deposit_root" action="action_time_deposit" sequence="10"
+              groups="masa_time_deposit.group_time_deposit_user,masa_time_deposit.group_time_deposit_approver"/>
+    <menuitem id="menu_time_deposit_config" name="Configuration"
+              parent="menu_time_deposit_root" sequence="90"/>
+    <menuitem id="menu_td_type" name="TD Types"
+              parent="menu_time_deposit_config" action="action_td_type" sequence="10"
+              groups="masa_time_deposit.group_time_deposit_manager"/>
+    <menuitem id="menu_td_approvers" name="TD Approvers"
+              parent="menu_time_deposit_config" action="action_td_approver_route" sequence="20"
+              groups="masa_time_deposit.group_time_deposit_manager"/>
+    <menuitem id="menu_td_auto_posting" name="Auto Posting"
+              parent="menu_time_deposit_config" action="action_td_config" sequence="30"
+              groups="masa_time_deposit.group_time_deposit_user,masa_time_deposit.group_time_deposit_autopost"/>
+    <menuitem id="menu_time_deposit_reports" name="Reports"
+              parent="menu_time_deposit_root" sequence="50"/>
+    <menuitem id="menu_td_report" name="TD Report"
+              parent="menu_time_deposit_reports" action="action_td_report_wizard" sequence="10"/>
+</odoo>

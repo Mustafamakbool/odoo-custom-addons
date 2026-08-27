@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="res_config_settings_view_form" model="ir.ui.view">
+            <field name="name">res.config.settings.view.form.commission</field>
+            <field name="model">res.config.settings</field>
+            <field name="priority" eval="40"/>
+            <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+            <field name="arch" type="xml">
+                    <block id="default_accounts" position="after">
+
+                        <block title="Insurance Transactions" id="inter_company_commission">
+                            <setting string="Commission defaults for inter Company transaction:">
+                                <div class="content-group">
+                                    <div class="row mt8">
+                                        <label for="commission_journal_id" class="col-lg-4 o_light_label" string="Journal" />
+                                        <field name="commission_journal_id"/>
+                                    </div>
+                                    <div class="row mt8">
+                                        <label for="commission_percentage" string="Commission Percentage" class="col-lg-4 o_light_label"/>
+                                        <field name="commission_percentage"/>
+                                    </div>
+
+                                    <div class="row mt8">
+                                        <label for="commission_account_id" class="col-lg-4 o_light_label" string="Commission Account" />
+                                        <field name="commission_account_id"/>
+                                    </div>
+                                    <div class="row mt8">
+                                        <label for="commission_payable_receivable_account_id" string="Commission Payable Receivable Account" class="col-lg-4 o_light_label"/>
+                                        <field name="commission_payable_receivable_account_id"/>
+                                    </div>
+                                    <div class="row mt8">
+                                        <label for="intercompany_partner_id" string="InterCompany Partner" class="col-lg-4 o_light_label"/>
+                                        <field name="intercompany_partner_id"/>
+                                    </div>
+                                </div>
+                            </setting>
+                            <setting string="Claims defaults:">
+                                <div class="content-group">
+                                    <div class="row mt8">
+                                        <label for="claim_journal_id" class="col-lg-4 o_light_label" string="Journal" />
+                                        <field name="claim_journal_id"/>
+                                    </div>
+                                    <div class="row mt8">
+                                        <label for="claim_percentage" string="Claims Percentage" class="col-lg-4 o_light_label"/>
+                                        <field name="claim_percentage"/>
+                                    </div>
+
+                                    <div class="row mt8">
+                                        <label for="claim_account_id" class="col-lg-4 o_light_label" string="Claims Account" />
+                                        <field name="claim_account_id"/>
+                                    </div>
+                                    <div class="row mt8">
+                                        <label for="claim_payable_receivable_account_id" string="Claims Payable Receivable Account" class="col-lg-4 o_light_label"/>
+                                        <field name="claim_payable_receivable_account_id"/>
+                                    </div>
+                                </div>
+                            </setting>
+                        </block>
+
+                </block>
+                <xpath expr="//block[@id='default_accounts']/setting[4]" position="after">
+                    <setting string="Default Payment Terms:">
+                        <div class="content-group">
+                            <div class="row mt8">
+                                <label for="receivable_payment_term_id" string="Receviable Payment Terms"
+                                       class="col-lg-4 o_light_label"/>
+                                <field name="receivable_payment_term_id"/>
+                            </div>
+                            <div class="row mt8">
+                                <label for="payable_payment_term_id" string="Payable Payment Terms"
+                                       class="col-lg-4 o_light_label"/>
+                                <field name="payable_payment_term_id"/>
+                            </div>
+                        </div>
+                    </setting>
+                </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

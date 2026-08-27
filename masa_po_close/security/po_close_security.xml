@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Standalone group, intentionally not linked to any category_id so it does
+        NOT appear under an Application section (e.g. Purchase, Accounting) in
+        Settings > Users & Companies > Users. It shows under "Other" / Extra Rights.
+        Only members of this group can see and use the "Close PO" button.
+    -->
+    <record id="group_po_close" model="res.groups">
+        <field name="name">PO Close</field>
+        <field name="comment">Allows manually closing the remaining unbilled balance of a Purchase Order.</field>
+    </record>
+</odoo>

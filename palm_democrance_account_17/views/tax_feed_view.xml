@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="view_tax_feed_tree" model="ir.ui.view">
+        <field name="name">view.tax.feed.tree</field>
+        <field name="model">tax.feed</field>
+        <field name="arch" type="xml">
+            <tree string="Tax Feeds" decoration-info="state == 'draft'">
+                <field name="name" optional="show"/>
+                <field name="channel_id" optional="show"/>
+                <field name="channel_doc_id" optional="show"/>
+                <field name="type_tax_use" optional="show"/>
+                <field name="amount" optional="show"/>
+                <field name="price_include" optional="hide"/>
+                <field name="state" widget="badge" decoration-info="state == 'draft'" decoration-success="state == 'done'" optional="show"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_tax_feed_form" model="ir.ui.view">
+        <field name="name">view.tax.feed.form</field>
+        <field name="model">tax.feed</field>
+        <field name="arch" type="xml">
+            <form string="Tax Feed">
+                <header>
+                    <button name="action_process" id="action_confirm" data-hotkey="q"
+                        string="Process" class="btn-primary" type="object" invisible="state in ('done', 'error', 'cancel')"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state in ['done']" data-hotkey="x"/>
+
+                    <field name="state" widget="statusbar" statusbar_visible="draft,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button"
+                                name="action_open_tax"
+                                string="Tax"
+                                type="object"
+                                icon="fa-book"/>
+                        <button class="oe_stat_button"
+                                name="action_open_tax_mapping"
+                                string="Mapping"
+                                type="object"
+                                icon="fa-user"/>
+
+                    </div>
+                    <group>
+                        <group string="General">
+                            <field name="channel_id"/>
+                        </group>
+                        <group string="other">
+                            <field name="channel_doc_id"/>
+                        </group>
+                    </group>
+                    <separator string="Details" name="Details"/>
+                            <group name="details">
+                                <group name="details2">
+                                    <field name="name"/>
+                                    <field name="type_tax_use"/>
+                                    <field name="price_include"/>
+                                </group>
+                                <group name="address_details">
+                                    <field name="amount"/>
+                                </group>
+                            </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="action_tax_feed" model="ir.actions.act_window">
+        <field name="name">Tax Feed</field>
+        <field name="res_model">tax.feed</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+</odoo>

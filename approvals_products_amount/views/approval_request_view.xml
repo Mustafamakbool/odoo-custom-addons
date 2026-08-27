@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <!-- Form -->
+    <record id="view_approval_request_view_form_palm" model="ir.ui.view">
+        <field name="name">hr.approval_request_view_form.amount</field>
+        <field name="model">approval.request</field>
+        <field name="inherit_id" ref="approvals.approval_request_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='has_date']" position="after">
+                <field name="has_product_amount" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <!-- Form -->
+    <record id="approval_purchase_category_view_form_inherit" model="ir.ui.view">
+        <field name="name">approval.category.view.form.product.amount</field>
+        <field name="model">approval.category</field>
+        <field name="inherit_id" ref="approvals.approval_category_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='has_product']" position="after">
+                <field name="has_product_amount" string="Product Amount" widget="radio" options="{'horizontal': true}"/>
+            </xpath>
+        </field>
+    </record>
+
+
+
+
+</odoo>

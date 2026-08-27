@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+<!--    <menuitem id="menu_democrance" name="Core System" sequence="60" web_icon="palm_democrance_base_17,static/description/logo.png"/>-->
+<!--    <menuitem id="menu_democrance_crm" name="Core System for CRM Data" sequence="60" parent="menu_democrance"/>-->
+
+
+        <menuitem name="Connector"
+            id="menu_channel_connector"
+            groups="palm_democrance_base_17.group_tree_connector_manager,palm_democrance_base_17.group_tree_connector_user"
+            web_icon="palm_democrance_base_17,static/description/connector_icon.png"
+            sequence="95">
+
+            <menuitem id="menu_channel_connector_channel" name="Channel" sequence="1">
+                <menuitem id="menu_channel_connector_instance" name="Instances" action="action_base_channel_connector" sequence="1"/>
+            </menuitem>
+
+            <menuitem name="Data" id="menu_channel_data"
+                      groups="palm_democrance_base_17.group_tree_connector_manager,palm_democrance_base_17.group_tree_connector_user" sequence="9">
+                <menuitem id="menu_feeds" name="Feeds" sequence="1">
+                    <menuitem id="menu_partner_feed" name="Partner" action="action_partner_feed" sequence="1"/>
+                </menuitem>
+
+                <menuitem id="menu_mappings" name="Mappings" sequence="2">
+                    <menuitem id="menu_channel_partner_mapping" name="Partner" action="action_channel_partner_mapping" sequence="1"/>
+                </menuitem>
+            </menuitem>
+
+        </menuitem>
+
+</odoo>

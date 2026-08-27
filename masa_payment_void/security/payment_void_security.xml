@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="group_payment_void" model="res.groups">
+        <field name="name">Payment Void</field>
+        <field name="comment">Users in this group can void (reverse) posted payments.</field>
+    </record>
+</odoo>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="td_report_transaction_type_capital" model="td.report.transaction.type">
+        <field name="name">Capital</field>
+        <field name="code">capital</field>
+    </record>
+    <record id="td_report_transaction_type_profit" model="td.report.transaction.type">
+        <field name="name">Profit TD</field>
+        <field name="code">profit</field>
+    </record>
+</odoo>

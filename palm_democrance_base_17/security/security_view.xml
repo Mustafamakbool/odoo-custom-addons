@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+        <record id="module_category_tree_connector" model="ir.module.category">
+            <field name="name">Tree Connector</field>
+            <field name="description">Helps you handle tree connection.</field>
+            <field name="sequence">9</field>
+        </record>
+
+        <!-- Tree Connector users -->
+        <record model="res.groups" id="group_tree_connector_user">
+            <field name="name">User</field>
+            <field name="category_id" ref="module_category_tree_connector"/>
+        </record>
+
+        <!-- Tree Connector managers -->
+        <record model="res.groups" id="group_tree_connector_manager">
+            <field name="name">Administrator</field>
+            <field name="category_id" ref="module_category_tree_connector"/>
+            <field name="implied_ids" eval="[(4, ref('group_tree_connector_user'))]"/>
+            <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        </record>
+
+        <record id="base.default_user" model="res.users">
+            <field name="groups_id" eval="[(4,ref('group_tree_connector_manager'))]"/>
+        </record>
+
+    <record id="group_channel_document_editor" model="res.groups">
+        <field name="name">View Core Reference Number</field>
+        <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+
+    <data>
+        <!-- Record Rules -->
+        <record model="ir.rule" id="tree_channel_connector_comp_rule">
+            <field name="name">Tree Channel Connector multi-company</field>
+            <field name="model_id" ref="model_base_channel_connector"/>
+            <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+        </record>
+
+    </data>
+</odoo>

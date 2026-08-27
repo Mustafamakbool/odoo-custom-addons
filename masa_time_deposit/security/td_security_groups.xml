@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="module_category_time_deposit" model="ir.module.category">
+        <field name="name">Time Deposits</field>
+        <field name="sequence">20</field>
+    </record>
+
+    <record id="group_time_deposit_user" model="res.groups">
+        <field name="name">User</field>
+        <field name="category_id" ref="module_category_time_deposit"/>
+    </record>
+
+    <record id="group_time_deposit_manager" model="res.groups">
+        <field name="name">Manager (can Reset to Draft)</field>
+        <field name="category_id" ref="module_category_time_deposit"/>
+        <field name="implied_ids" eval="[(4, ref('group_time_deposit_user'))]"/>
+    </record>
+
+    <record id="group_time_deposit_approver" model="res.groups">
+        <field name="name">Approver (view + approve only)</field>
+        <field name="category_id" ref="module_category_time_deposit"/>
+        <field name="comment">Read-only on Time Deposits. Lets the user view a
+            Time Deposit and Approve / Approve Termination when they are also
+            listed in the TD Approvers route. Grant another TD group on top for
+            create/edit rights.</field>
+    </record>
+
+    <record id="group_time_deposit_autopost" model="res.groups">
+        <field name="name">Auto-Post Manager</field>
+        <field name="category_id" ref="module_category_time_deposit"/>
+        <field name="comment">Sole power: turn the Time Deposit auto-post of
+            journal entries on or off. Does not grant any other TD right.</field>
+    </record>
+</odoo>

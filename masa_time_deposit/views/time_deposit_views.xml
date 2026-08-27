@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_time_deposit_list" model="ir.ui.view">
+        <field name="name">time.deposit.list</field>
+        <field name="model">time.deposit</field>
+        <field name="arch" type="xml">
+            <tree string="Time Deposits">
+                <field name="name"/>
+                <field name="td_type_id"/>
+                <field name="bank_reference"/>
+                <field name="deposit_reference"/>
+                <field name="investment_amount"/>
+                <field name="rate"/>
+                <field name="start_date"/>
+                <field name="end_date"/>
+                <field name="days_of_investment"/>
+                <field name="state" string="TD Status" widget="badge"/>
+                <field name="collection_status" widget="badge"
+                       decoration-success="collection_status == 'collected'"
+                       decoration-warning="collection_status == 'uncollected'"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_time_deposit_form" model="ir.ui.view">
+        <field name="name">time.deposit.form</field>
+        <field name="model">time.deposit</field>
+        <field name="arch" type="xml">
+            <form string="Time Deposit">
+                <header>
+                    <button name="action_submit_for_approval" type="object" string="Submit to Approve"
+                            class="oe_highlight" invisible="state != 'draft'"
+                            groups="masa_time_deposit.group_time_deposit_user"/>
+                    <button name="action_approve" type="object" string="Approve"
+                            class="oe_highlight"
+                            invisible="state != 'submitted' or not can_approve"/>
+                    <button name="action_create" type="object" string="Create"
+                            class="oe_highlight" invisible="state != 'approved'"
+                            groups="masa_time_deposit.group_time_deposit_user"/>
+                    <button name="action_open_termination_wizard" type="object"
+                            string="Submit to Approve Terminate"
+                            invisible="state != 'active'"
+                            groups="masa_time_deposit.group_time_deposit_user"/>
+                    <button name="action_approve_terminate" type="object" string="Approve Terminate"
+                            class="oe_highlight"
+                            invisible="state != 'submit_terminate' or not can_approve"/>
+                    <button name="action_execute_termination" type="object" string="Execute Termination"
+                            class="oe_highlight" invisible="state != 'approve_terminate'"
+                            groups="masa_time_deposit.group_time_deposit_user"/>
+                    <button name="action_reset_to_draft" type="object" string="Reset to Draft"
+                            confirm="This will set the Time Deposit and every one of its journal entries back to Draft. Continue?"
+                            invisible="state == 'draft'"
+                            groups="masa_time_deposit.group_time_deposit_manager"/>
+                    <field name="can_approve" invisible="1"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,submitted,approved,active,completed"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_journal_entries" type="object"
+                                class="oe_stat_button" icon="fa-book"
+                                invisible="move_count == 0">
+                            <field name="move_count" widget="statinfo" string="Journal Entries"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="td_type_id" readonly="state != 'draft'"/>
+                            <field name="investment_amount" readonly="state != 'draft'"/>
+                            <field name="rate" readonly="state != 'draft'"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="collection_status" invisible="state != 'completed'"/>
+                        </group>
+                        <group>
+                            <field name="start_date" readonly="state != 'draft'"/>
+                            <field name="end_date" readonly="state != 'draft'"/>
+                            <field name="days_of_investment"/>
+                            <field name="profit_per_day"/>
+                            <field name="total_profit"/>
+                            <field name="auto_post" readonly="1"/>
+                            <field name="termination_date" invisible="state not in ('terminated',)"/>
+                        </group>
+                    </group>
+                    <group string="Termination Request (awaiting approval)"
+                           invisible="state not in ('submit_terminate', 'approve_terminate')">
+                        <group>
+                            <field name="pending_termination_type" readonly="1"/>
+                            <field name="pending_termination_date" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="pending_termination_reason" readonly="1"/>
+                            <field name="termination_submitted_by_id" readonly="1"/>
+                            <field name="termination_approved_by_id" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Monthly Breakdown">
+                            <field name="monthly_breakdown_ids" readonly="1">
+                                <tree>
+                                    <field name="month_label"/>
+                                    <field name="date_from"/>
+                                    <field name="date_to"/>
+                                    <field name="days"/>
+                                    <field name="interest_amount"/>
+                                    <field name="move_id"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Other Information">
+                            <group>
+                                <group>
+                                    <field name="bank_reference" readonly="state != 'draft'"/>
+                                    <field name="deposit_reference" readonly="state != 'draft'"/>
+                                    <field name="label" readonly="state != 'draft'"/>
+                                </group>
+                                <group string="Termination" invisible="state != 'terminated'">
+                                    <field name="termination_type" readonly="1"/>
+                                    <field name="termination_reason" readonly="1"/>
+                                    <field name="termination_comment" readonly="1"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Approvers">
+                            <group>
+                                <field name="submitted_by_id" readonly="1"/>
+                                <field name="approved_by_id" readonly="1"/>
+                                <field name="approved_date" readonly="1"/>
+                            </group>
+                            <separator string="TD Approvers (from configuration route)"/>
+                            <field name="approver_ids" readonly="1">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="login"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_time_deposit" model="ir.actions.act_window">
+        <field name="name">Time Deposits</field>
+        <field name="res_model">time.deposit</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

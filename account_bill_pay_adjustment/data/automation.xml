@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Server Action: This defines the Python code to be executed -->
+        <record id="action_recompute_tax_on_invoice_line_update" model="ir.actions.server">
+            <field name="name">Recompute Invoice Line Taxes on Update</field>
+            <field name="model_id" ref="account.model_account_move"/>
+            <field name="state">code</field>
+            <field name="code">
+for line in record.invoice_line_ids:
+    original_qty = line.quantity
+    line.write({'quantity': 1})
+    line.write({'quantity': original_qty})
+            </field>
+        </record>
+
+        <!-- Automation Rule: This links the server action to the trigger conditions -->
+        <record id="automation_recompute_tax_on_invoice_line_update" model="base.automation">
+            <field name="name">Recompute Tax on Invoice Line Update</field>
+            <field name="model_id" ref="account.model_account_move"/>
+            <field name="trigger">on_create_or_write</field>
+            <field name="trigger_field_ids" eval="[(4, ref('account.field_account_move__invoice_line_ids'))]"/>
+            <field name="action_server_ids" eval="[(4,ref('action_recompute_tax_on_invoice_line_update'))]"/>
+            <field name="active" eval="True"/>
+        </record>
+        <record id="group_poster_compute" model="res.groups">
+            <field name="name">Poster Compute Access</field>
+            <field name="category_id" ref="base.module_category_hidden"/>
+        </record>
+
+        <!-- Server Action to Compute poster_id -->
+        <record id="action_compute_poster_id" model="ir.actions.server">
+            <field name="name">Compute Poster and Reviewer Name</field>
+            <field name="model_id" ref="account.model_account_move"/>
+            <field name="binding_model_id" ref="account.model_account_move"/>
+            <field name="groups_id" eval="[(4, ref('account_bill_pay_adjustment.group_poster_compute'))]"/>
+            <field name="state">code</field>
+            <field name="code">
+action = records.compute_poster_id()
+            </field>
+        </record>
+    </data>
+</odoo>

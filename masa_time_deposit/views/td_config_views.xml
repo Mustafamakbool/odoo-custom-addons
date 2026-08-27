@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Auto Posting settings -->
+    <record id="view_td_config_form" model="ir.ui.view">
+        <field name="name">td.config.form</field>
+        <field name="model">td.config</field>
+        <field name="arch" type="xml">
+            <form string="Auto Posting">
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <field name="auto_post" readonly="1"
+                               widget="boolean_toggle"/>
+                    </group>
+                    <div>
+                        <button name="action_enable_auto_post" type="object"
+                                string="Enable Auto Posting" class="btn-primary"
+                                invisible="auto_post"
+                                groups="masa_time_deposit.group_time_deposit_autopost"
+                                confirm="Enable auto-posting? It will apply to journal entries of NEW Time Deposits only — existing deposits are not affected."/>
+                        <button name="action_disable_auto_post" type="object"
+                                string="Disable Auto Posting" class="btn-secondary"
+                                invisible="not auto_post"
+                                groups="masa_time_deposit.group_time_deposit_autopost"
+                                confirm="Disable auto-posting? It will apply to NEW Time Deposits only — existing deposits keep their current setting."/>
+                    </div>
+                    <p class="text-muted">
+                        This setting is a default for future Time Deposits. Each
+                        deposit stores its own value at creation, so changing it
+                        here never affects deposits that already exist.
+                    </p>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_td_config" model="ir.actions.server">
+        <field name="name">Auto Posting</field>
+        <field name="model_id" ref="model_td_config"/>
+        <field name="state">code</field>
+        <field name="code">action = env['td.config'].action_open_settings()</field>
+    </record>
+
+    <!-- TD Approvers route -->
+    <record id="view_td_approver_route_form" model="ir.ui.view">
+        <field name="name">td.approver.route.form</field>
+        <field name="model">td.approver.route</field>
+        <field name="arch" type="xml">
+            <form string="TD Approvers">
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <separator string="Users allowed to approve Time Deposits"/>
+                    <field name="approver_ids" widget="many2many_tags"/>
+                    <p class="text-muted">
+                        Approvers listed here are notified of requests and appear
+                        on every Time Deposit's Approvers tab. To actually click
+                        Approve they must ALSO be in the "Approver" group.
+                    </p>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_td_approver_route" model="ir.actions.server">
+        <field name="name">TD Approvers</field>
+        <field name="model_id" ref="model_td_approver_route"/>
+        <field name="state">code</field>
+        <field name="code">action = env['td.approver.route'].action_open_route()</field>
+    </record>
+</odoo>

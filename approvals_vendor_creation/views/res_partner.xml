@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="view_partner_form_inherit" model="ir.ui.view">
+        <field name="name">res.partner.form.approvals_vendor_creation</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='ref']" position="replace"/>
+            <xpath expr="//div[hasclass('o_address_format')]" position="after">
+                <field name="saudi_registration"/>
+                <field name="cr_number" string="CR Number"/>
+                <field name="x_expired_date" required="saudi_registration"/>
+                <field name="x_license_expired_date"/>
+                <!--                <field name="cr_number" string="CR Number" required="saudi_registration == True and is_company"/>-->
+                <field name="IBAN"/>
+            </xpath>
+            <xpath expr="//field[@name='parent_id']/parent::div" position="before">
+                <group>
+                    <field name="ref"/>
+                </group>
+            </xpath>
+
+
+        </field>
+    </record>
+
+
+</odoo>

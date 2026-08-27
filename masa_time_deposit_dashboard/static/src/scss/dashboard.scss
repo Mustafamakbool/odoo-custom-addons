@@ -1,0 +1,71 @@
+.o_td_dashboard {
+    padding: 16px;
+    background: #f7f8fa;
+    height: 100%;
+    width: 100%;
+    overflow-y: auto;
+    box-sizing: border-box;
+
+    .o_td_filter {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 10px;
+        padding: 10px 14px;
+        margin-bottom: 12px;
+        flex-wrap: wrap;
+    }
+    .o_td_filter_label { font-size: 12px; color: #6b7280; font-weight: 600; }
+    .o_td_date {
+        display: inline-flex;
+        min-width: 130px;
+        input {
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            padding: 4px 8px;
+            font-size: 13px;
+            color: #1a1d24;
+            background: #fff;
+        }
+    }
+
+    .o_td_kpis {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 12px;
+        margin-bottom: 14px;
+    }
+    .o_td_kpi {
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 10px;
+        padding: 14px 16px;
+    }
+    .o_td_kpi_label { font-size: 12px; color: #6b7280; }
+    .o_td_kpi_value { font-size: 22px; font-weight: 700; color: #1a1d24; margin-top: 4px; }
+    .o_td_kpi_sub { font-size: 11px; color: #6b7280; margin-top: 4px; }
+    .o_td_alert .o_td_kpi_value { color: #ef4444; }
+
+    .o_td_grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+    .o_td_card {
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 10px;
+        padding: 14px 16px;
+
+        h3 { font-size: 14px; font-weight: 600; color: #1a1d24; margin: 0 0 10px; }
+    }
+    .o_td_wide { grid-column: 1 / -1; }
+    .o_td_canvas_wrap { position: relative; height: 240px; }
+
+    @media (max-width: 900px) {
+        .o_td_kpis { grid-template-columns: repeat(2, 1fr); }
+        .o_td_grid { grid-template-columns: 1fr; }
+    }
+}

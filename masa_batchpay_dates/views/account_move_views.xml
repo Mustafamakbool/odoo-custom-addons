@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_invoice_tree_inherit_masa_reconciled" model="ir.ui.view">
+        <field name="name">account.move.tree.inherit.masa.reconciled</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_invoice_tree"/>
+        <field name="arch" type="xml">
+            <field name="amount_total_signed" position="after">
+                <field name="reconciled_items_display" string="Reconciled Items"
+                       column_invisible="2 not in context.get('allowed_company_ids', [])"/>
+                <field name="bulk_transfer_date_display" string="Bulk Transfer Date"
+                       column_invisible="2 not in context.get('allowed_company_ids', [])"/>
+                <field name="bulk_received_date_display" string="Bulk Received Date"
+                       column_invisible="2 not in context.get('allowed_company_ids', [])"/>
+                <field name="transactionid_display" string="Transaction ID."
+                       column_invisible="2 not in context.get('allowed_company_ids', [])"/>
+            </field>
+        </field>
+    </record>
+</odoo>

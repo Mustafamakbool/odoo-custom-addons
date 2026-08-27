@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_masa_company_access_rule_list" model="ir.ui.view">
+        <field name="name">masa.company.access.rule.list</field>
+        <field name="model">masa.company.access.rule</field>
+        <field name="arch" type="xml">
+            <tree string="Company Access Rights">
+                <field name="name"/>
+                <field name="group_id"/>
+                <field name="active" widget="boolean_toggle"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_masa_company_access_rule_form" model="ir.ui.view">
+        <field name="name">masa.company.access.rule.form</field>
+        <field name="model">masa.company.access.rule</field>
+        <field name="arch" type="xml">
+            <form string="Company Access Rights">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="e.g. Company B - Bills Access"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <field name="group_id"/>
+                        <field name="active"/>
+                    </group>
+                    <notebook>
+                        <page string="Access Lines">
+                            <field name="line_ids">
+                                <tree editable="bottom">
+                                    <field name="company_id"/>
+                                    <field name="menu_id"/>
+                                    <field name="model_id"/>
+                                    <field name="perm_read"/>
+                                    <field name="perm_write"/>
+                                    <field name="perm_create"/>
+                                    <field name="perm_unlink"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_masa_company_access_rule" model="ir.actions.act_window">
+        <field name="name">Company Access Rights</field>
+        <field name="res_model">masa.company.access.rule</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_masa_company_access_rule"
+              name="Company Access Rights"
+              parent="base.menu_users"
+              action="action_masa_company_access_rule"
+              groups="base.group_system"
+              sequence="100"/>
+
+</odoo>

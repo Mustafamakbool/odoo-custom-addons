@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="purchase_order_form_po_close" model="ir.ui.view">
+        <field name="name">purchase.order.form.po.close</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+
+            <!-- Button only visible to members of the "PO Close" group,
+                 and only while there is something left to close. -->
+            <xpath expr="//button[@name='action_create_invoice'][1]" position="after">
+                <button name="action_close_po"
+                        type="object"
+                        string="Close PO"
+                        class="btn-secondary"
+                        groups="masa_po_close.group_po_close"
+                        invisible="remaining_amount &lt;= 0 or is_manually_closed"
+                        confirm="This will close the remaining unbilled amount of this Purchase Order and reverse its accrual entry. This action cannot be undone. Continue?"/>
+            </xpath>
+
+            <!-- Show the Closed Amount next to Remaining Amount (added by purchase_ext) -->
+            <xpath expr="//field[@name='remaining_amount']" position="after">
+                <field name="closed_amount"/>
+                <field name="is_manually_closed" invisible="1"/>
+            </xpath>
+
+        </field>
+    </record>
+</odoo>

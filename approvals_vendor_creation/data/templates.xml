@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="message_notify_vendor">
+        <div>
+            <p>A New Vendor Has been created</p>
+               <ul>
+                   <li>Vendor: <t t-out="partner_name"/></li>
+                   <li>country: <t t-out="country"/></li>
+                   <li>Created By: <t t-out="user"/></li>
+                   <li>Created At: <t t-out="time"/></li>
+               </ul>
+        </div>
+    </template>
+</odoo>

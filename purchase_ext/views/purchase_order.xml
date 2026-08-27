@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="purchase_order_form_view_purchase_ext" model="ir.ui.view">
+            <field name="name">purchase.order.form.purchase.ext</field>
+            <field name="model">purchase.order</field>
+            <field name="inherit_id" ref="purchase.purchase_order_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='date_order']" position="before">
+                    <field name="not_followed_policy"/>
+                    <field name="order_date" readonly="purchase_request_id != False"/>
+                    <field name="po_type"/>
+                    <field name="closure_status"/>
+                </xpath>
+                <xpath expr="//label[@for='date_planned']" position="replace"/>
+                <xpath expr="//field[@name='date_planned']" position="attributes">
+<!--                    <attribute name="required">one_time_service == True</attribute>-->
+<!--                    <attribute name="string">Delivery Date</attribute>-->
+                    <attribute name="invisible">True</attribute>
+                </xpath>
+                <xpath expr="//group//div[@name='reminder']" position="attributes">
+                    <attribute name="invisible">True</attribute>
+                </xpath>
+                <xpath expr="//page//field[@name='order_line']//field[@name='date_planned']" position="before">
+                    <field name="one_time_service"/>
+                    <field name="start_date" required="one_time_service == False"
+                           invisible="one_time_service == True" optional="show"/>
+                    <field name="end_date" required="one_time_service == False"
+                           invisible="one_time_service == True" optional="show"/>
+                </xpath>
+
+                <xpath expr="//page//field[@name='order_line']//field[@name='date_planned']" position="attributes">
+                    <attribute name="required">one_time_service == True</attribute>
+                    <attribute name="invisible">one_time_service == False</attribute>
+                    <attribute name="string">Delivery Date</attribute>
+                    <attribute name="optional">Show</attribute>
+                </xpath>
+                <!-- Add dates section -->
+                <xpath expr="//div[@name='reminder']" position="after">
+                    <!-- <field name="billed_amount" invisible="1"/> -->
+                    <!-- <field name="unbilled_amount" invisible="1"/> -->
+                    <field name="paid_amount"/>
+                    <field name="remaining_amount" />
+                    <!-- <field name="unpaid_amount" invisible="1"/> -->
+                </xpath>
+
+                <xpath expr="//field[@name='company_id']" position="after">
+                    <field name="buyer_id"/>
+                </xpath>
+                <xpath expr="//field[@name='order_line']//tree//field[@name='discount']" position="after">
+                    <field name="discount_amount" optional="show"/>
+                    <field name="amount_without_discount" optional="hide"/>
+                </xpath>
+                <xpath expr="//h1//field[@name='priority']" position="before">
+                    <field name="not_followed_policy" invisible="1"/>
+                    <div name="flag_icon" invisible="not not_followed_policy" style="margin-right: 20px;">
+                        <i class="fa fa-flag text-danger" title="Does not follow procurement policy"/>
+                    </div>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="purchase_order_kpis_tree_list_purchase_ext" model="ir.ui.view">
+            <field name="name">purchase.order.kpis.tree.list.purchase.ext</field>
+            <field name="model">purchase.order</field>
+            <field name="inherit_id" ref="purchase.purchase_order_kpis_tree"/>
+            <field name="arch" type="xml">
+                <field name="state" position="before">
+                    <field name="paid_amount" optional="show"/>
+                    <field name="remaining_amount" optional="show"/>
+                </field>
+                <field name="partner_ref" position="before">
+                    <field name="not_followed_policy" column_invisible="1"/>
+                    <field name="nfp" widget="badge" decoration-danger="1" invisible="not not_followed_policy"/>
+                </field>
+            </field>
+        </record>
+
+
+        <record id="purchase_order_view_tree_purchase_ext" model="ir.ui.view">
+            <field name="name">purchase.order.view.tree.purchase.ext</field>
+            <field name="model">purchase.order</field>
+            <field name="inherit_id" ref="purchase.purchase_order_view_tree"/>
+            <field name="arch" type="xml">
+                <field name="state" position="before">
+                    <field name="paid_amount" optional="show"/>
+                    <field name="remaining_amount" optional="show"/>
+                </field>
+                <field name="partner_ref" position="before">
+                    <field name="not_followed_policy" column_invisible="1"/>
+                    <field name="nfp" widget="badge" decoration-danger="1" invisible="not not_followed_policy"/>
+                </field>
+            </field>
+        </record>
+        <record id="purchase_order_tree_purchase_ext" model="ir.ui.view">
+            <field name="name">purchase.order.tree.purchase.ext</field>
+            <field name="model">purchase.order</field>
+            <field name="inherit_id" ref="purchase.purchase_order_tree"/>
+            <field name="arch" type="xml">
+                <field name="state" position="before">
+                    <field name="paid_amount" optional="show"/>
+                    <field name="remaining_amount" optional="show"/>
+                </field>
+                <field name="partner_ref" position="before">
+                    <field name="not_followed_policy" column_invisible="1"/>
+                    <field name="nfp" widget="badge" decoration-danger="1" invisible="not not_followed_policy"/>
+                </field>
+            </field>
+        </record>
+    </data>
+</odoo>

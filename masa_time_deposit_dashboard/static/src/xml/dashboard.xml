@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="masa_time_deposit_dashboard.Dashboard">
+        <div class="o_td_dashboard">
+            <div class="o_td_filter">
+                <span class="o_td_filter_label">From</span>
+                <div class="o_td_date">
+                    <DateTimeInput type="'date'" value="state.date_from" onChange.bind="onFromChange" placeholder="'From date'"/>
+                </div>
+                <span class="o_td_filter_label">To</span>
+                <div class="o_td_date">
+                    <DateTimeInput type="'date'" value="state.date_to" onChange.bind="onToChange" placeholder="'To date'"/>
+                </div>
+                <button class="btn btn-primary btn-sm" t-on-click="onApply">Apply</button>
+                <button class="btn btn-secondary btn-sm" t-on-click="onClear">Clear</button>
+            </div>
+            <div class="o_td_kpis" t-if="state.data">
+                <div class="o_td_kpi">
+                    <div class="o_td_kpi_label">Active Capital</div>
+                    <div class="o_td_kpi_value" t-esc="fmtMoney(state.data.kpis.active_capital)"/>
+                </div>
+                <div class="o_td_kpi">
+                    <div class="o_td_kpi_label">Expected Profit</div>
+                    <div class="o_td_kpi_value" t-esc="fmtMoney(state.data.kpis.expected_profit)"/>
+                </div>
+                <div class="o_td_kpi">
+                    <div class="o_td_kpi_label">Weighted Avg Rate</div>
+                    <div class="o_td_kpi_value"><t t-esc="state.data.kpis.avg_rate"/>%</div>
+                    <div class="o_td_kpi_sub">Min <t t-esc="state.data.kpis.min_rate"/>% – Max <t t-esc="state.data.kpis.max_rate"/>%</div>
+                </div>
+                <div class="o_td_kpi">
+                    <div class="o_td_kpi_label">Active Deposits</div>
+                    <div class="o_td_kpi_value" t-esc="state.data.kpis.active_count"/>
+                </div>
+                <div class="o_td_kpi o_td_alert">
+                    <div class="o_td_kpi_label">Matured · Uncollected</div>
+                    <div class="o_td_kpi_value" t-esc="fmtMoney(state.data.kpis.uncollected_amount)"/>
+                </div>
+            </div>
+
+            <div class="o_td_grid">
+                <div class="o_td_card">
+                    <h3>Maturities by Month</h3>
+                    <div class="o_td_canvas_wrap"><canvas t-ref="maturities"/></div>
+                </div>
+                <div class="o_td_card">
+                    <h3>Capital by Bank</h3>
+                    <div class="o_td_canvas_wrap"><canvas t-ref="bank"/></div>
+                </div>
+                <div class="o_td_card">
+                    <h3>Expected Profit by Month</h3>
+                    <div class="o_td_canvas_wrap"><canvas t-ref="profit"/></div>
+                </div>
+                <div class="o_td_card">
+                    <h3>Deposits by Status</h3>
+                    <div class="o_td_canvas_wrap"><canvas t-ref="status"/></div>
+                </div>
+                <div class="o_td_card">
+                    <h3>Avg Rate by Bank</h3>
+                    <div class="o_td_canvas_wrap"><canvas t-ref="rate"/></div>
+                </div>
+                <div class="o_td_card">
+                    <h3>Collection Status</h3>
+                    <div class="o_td_canvas_wrap"><canvas t-ref="collection"/></div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

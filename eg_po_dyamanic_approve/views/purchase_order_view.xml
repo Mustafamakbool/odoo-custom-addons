@@ -1,0 +1,76 @@
+<odoo>
+    <record id="purchase_order_inherited_advance_payments_form_view" model="ir.ui.view">
+        <field name="name">purchase.order.inherited.advance.payment.form.view</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+
+            <!--div name="button_box" position="before">
+                <style>
+                    .pl-ribbon-bg-warning > span{background: #ffb100; color:black;}
+                </style>
+                <div class="ribbon ribbon-top-right" invisible="not approval_ribbon_display">
+                    <field name="approval_ribbon_display" class="pl-ribbon-bg-warning"/>
+                </div>
+            </div-->
+            <xpath expr="//button[3]" position="replace">
+                <field name="show_confirm" invisible="1"/>
+                <button name="button_confirm" type="object" invisible="state != 'sent' or show_confirm != True" string="Confirm Order" context="{'validate_analytic': True}" class="oe_highlight" id="bid_confirm" data-hotkey="q"/>
+            </xpath>
+            <xpath expr="//button[8]" position="replace">
+                <button name="button_confirm" type="object" invisible="state != 'draft' or show_confirm != True" context="{'validate_analytic': True}" string="Confirm Order" id="draft_confirm" data-hotkey="q"/>
+            </xpath>
+            <xpath expr="//button[1]" position="attributes">
+                <attribute name="groups">eg_po_dyamanic_approve.group_purchase_confirm</attribute>
+            </xpath>
+            <xpath expr="//button[6]" position="attributes">
+                <attribute name="groups">eg_po_dyamanic_approve.group_purchase_confirm</attribute>
+            </xpath>
+            <xpath expr="//button[9]" position="attributes">
+                <attribute name="groups">eg_po_dyamanic_approve.group_purchase_confirm</attribute>
+            </xpath>
+            <xpath expr="//button[3]" position="attributes">
+                <attribute name="groups">eg_po_dyamanic_approve.group_purchase_confirm</attribute>
+            </xpath>
+            <xpath expr="//button[8]" position="attributes">
+                <attribute name="groups">eg_po_dyamanic_approve.group_purchase_confirm</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_create_invoice']" position="attributes">
+                <attribute name="groups">account.group_account_invoice</attribute>
+            </xpath>
+            <xpath expr="//button[@name='button_confirm']" position="before">
+
+                <button string="Submit For Approval" type="object" name="submit_for_approve" invisible="approve_state != 'new'"/>
+                <button string="Approve" type="object" name="approve_purchase" invisible="approve_state != 'submitted' or state == 'cancel' or user_turn != uid"/>
+                <!--                <button string="Reject" type="object" name="disapprove_purchase" invisible="approve_state != 'submitted' or state == 'cancel' "/>-->
+            </xpath>
+
+            <xpath expr="//button[@name='button_cancel']" position="attributes">
+                <attribute name="string">Reject</attribute>
+            </xpath>
+
+            <xpath expr="//sheet/group/group[1]" position="inside">
+                <field name="purchase_team_id" options="{'no_create_edit': True, 'no_create': True}"/>
+                <field name="approve_state" invisible="1"/>
+                <field name="is_editable" invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']" position="attributes">
+                <attribute name="readonly">is_editable == False</attribute>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Approve Route">
+                    <field name="user_turn" column_invisible="True"/>
+                    <field name="purchase_approve_line" mode="tree" readonly="1">
+                        <tree editable="bottom">
+                            <field name="purchase_id" column_invisible="True" options="{'invisible': True}"/>
+                            <field name="partner_id" readonly="1"/>
+                            <field name="role" readonly="1"/>
+                            <field name="state" readonly="1"/>
+                            <field name="approval_turn" readonly="1" column_invisible="True"/>
+                        </tree>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

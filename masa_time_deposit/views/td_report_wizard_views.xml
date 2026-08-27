@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_td_report_wizard_form" model="ir.ui.view">
+        <field name="name">td.report.wizard.form</field>
+        <field name="model">td.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Time Deposit Report">
+                <p>This will export every Time Deposit transaction (Deposit and Interest entries) to an Excel file.</p>
+                <group>
+                    <group>
+                        <field name="date_mode" widget="radio"/>
+                        <field name="print_as_of" invisible="date_mode != 'accounting'"
+                               required="date_mode == 'accounting'"/>
+                        <field name="all_data" invisible="date_mode != 'td_dates'"/>
+                        <field name="start_date"
+                               invisible="date_mode != 'td_dates' or all_data"
+                               required="date_mode == 'td_dates' and not all_data"/>
+                        <field name="end_date"
+                               invisible="date_mode != 'td_dates' or all_data"
+                               required="date_mode == 'td_dates' and not all_data"/>
+                    </group>
+                    <group>
+                        <field name="transaction_type_ids" widget="many2many_tags"
+                               placeholder="All types"/>
+                        <field name="collection_filter"/>
+                        <field name="bank_ids" widget="many2many_tags"
+                               placeholder="All banks"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_print" type="object" string="Print" class="oe_highlight"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_td_report_wizard" model="ir.actions.act_window">
+        <field name="name">TD Report</field>
+        <field name="res_model">td.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>
