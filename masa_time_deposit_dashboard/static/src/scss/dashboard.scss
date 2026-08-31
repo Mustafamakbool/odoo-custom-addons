@@ -20,7 +20,7 @@
     .o_td_filter_label { font-size: 12px; color: #6b7280; font-weight: 600; }
     .o_td_date {
         display: inline-flex;
-        min-width: 130px;
+        min-width: 120px;
         input {
             border: 1px solid #d1d5db;
             border-radius: 6px;
@@ -29,6 +29,67 @@
             color: #1a1d24;
             background: #fff;
         }
+    }
+
+    // --- Dropdown filters (Period / Deposit Type) ---
+    .o_td_dd { position: relative; }
+    .o_td_dd_btn {
+        border: 1px solid #d1d5db;
+        background: #fff;
+        font-size: 13px;
+        font-weight: 500;
+        color: #1a1d24;
+        display: inline-flex;
+        align-items: center;
+    }
+    .o_td_dd_menu {
+        position: absolute;
+        top: calc(100% + 4px);
+        left: 0;
+        z-index: 1000;
+        min-width: 210px;
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+        padding: 6px;
+    }
+    .o_td_dd_item {
+        padding: 7px 10px;
+        font-size: 13px;
+        border-radius: 6px;
+        cursor: pointer;
+        color: #1a1d24;
+        &:hover { background: #f3f4f6; }
+        &.o_td_active { background: #eff6ff; color: #2563eb; font-weight: 600; }
+    }
+    .o_td_dd_custom {
+        border-top: 1px solid #eee;
+        margin-top: 6px;
+        padding-top: 8px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+    .o_td_cust_row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 12px;
+        color: #6b7280;
+    }
+    .o_td_dd_check {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 10px;
+        font-size: 13px;
+        border-radius: 6px;
+        cursor: pointer;
+        margin: 0;
+        &:hover { background: #f3f4f6; }
+        input { margin: 0; }
     }
 
     .o_td_kpis {

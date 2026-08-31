@@ -286,7 +286,11 @@ class TdReportWizard(models.TransientModel):
         return bool(move.date) and move.date <= self.print_as_of
 
     def _build_row(self, td, move, transaction_type, status_of_collection, capital, profit, due_date):
-        move_date = move.date
+        # Date of TD (+ TD Month/Q/Year) reads from the TD's Start Date.
+        td_date = td.start_date
+        # Due Date (+ DUE Month/Year/Q + label) reads from the journal entry's
+        # own accounting date.
+        entry_date = move.date
         account_dr = ''
         account_cr = ''
         for line in move.line_ids:
@@ -296,8 +300,8 @@ class TdReportWizard(models.TransientModel):
                 account_cr = line.account_id.name
 
         return {
-            'date_of_td': move_date,
-            'due_date': due_date,
+            'date_of_td': td_date,
+            'due_date': entry_date,
             'odoo_link': move.name or '/',
             'odoo_url': self._build_move_url(move),
             'td_number': td.name,
@@ -312,14 +316,14 @@ class TdReportWizard(models.TransientModel):
             'capital': capital,
             'profit': profit,
             'total': capital + profit,
-            'td_month': move_date.strftime('%b'),
-            'td_quarter': self._quarter_of(move_date),
-            'td_year': move_date.year,
-            'due_month': due_date.strftime('%b'),
-            'due_year': due_date.year,
-            'due_quarter': self._quarter_of(due_date),
+            'td_month': td_date.strftime('%b'),
+            'td_quarter': self._quarter_of(td_date),
+            'td_year': td_date.year,
+            'due_month': entry_date.strftime('%b'),
+            'due_year': entry_date.year,
+            'due_quarter': self._quarter_of(entry_date),
             'status_of_collection': status_of_collection,
-            'date_label': due_date.strftime('%b %y'),
+            'date_label': entry_date.strftime('%b %y'),
             'entry_status': dict(move._fields['state'].selection).get(move.state, move.state),
         }
 

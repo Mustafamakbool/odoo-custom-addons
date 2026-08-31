@@ -9,15 +9,24 @@ class TdDashboard(models.TransientModel):
     _description = 'Time Deposit Dashboard Data Provider'
 
     @api.model
-    def get_dashboard_data(self, date_from=None, date_to=None):
+    def get_dashboard_data(self, date_from=None, date_to=None, bank_ids=None,
+                           maturity_from=None, maturity_to=None):
         TD = self.env['time.deposit']
         today = fields.Date.context_today(self)
-        # Filter on the deposit's Start Date within the selected range.
         domain = []
+        # Start Date range (quick period buttons / custom).
         if date_from:
             domain.append(('start_date', '>=', date_from))
         if date_to:
             domain.append(('start_date', '<=', date_to))
+        # Maturity (End Date) range.
+        if maturity_from:
+            domain.append(('end_date', '>=', maturity_from))
+        if maturity_to:
+            domain.append(('end_date', '<=', maturity_to))
+        # Deposit Type (bank / td.type) multi-select.
+        if bank_ids:
+            domain.append(('td_type_id', 'in', bank_ids))
         all_tds = TD.search(domain)
         active = all_tds.filtered(lambda t: t.state == 'active')
 
@@ -112,8 +121,12 @@ class TdDashboard(models.TransientModel):
             'values': [collected_cnt, uncollected_cnt],
         }
 
+        banks = [{'id': b.id, 'name': b.name}
+                 for b in self.env['td.type'].search([], order='name')]
+
         return {
             'currency': self.env.company.currency_id.symbol or '',
+            'banks': banks,
             'kpis': {
                 'active_capital': round(active_capital, 2),
                 'expected_profit': round(expected_profit, 2),

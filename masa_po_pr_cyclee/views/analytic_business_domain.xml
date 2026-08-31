@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Point the analytic distribution widget to the "purchase_request"
+         business domain so mandatory plans are resolved against it. -->
+
+    <record id="purchase_request_form_analytic_domain" model="ir.ui.view">
+        <field name="name">purchase.request.form.analytic.domain</field>
+        <field name="model">purchase.request</field>
+        <field name="inherit_id" ref="purchase_request.view_purchase_request_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='line_ids']/tree/field[@name='analytic_distribution']" position="attributes">
+                <attribute name="options">{'product_field': 'product_id', 'business_domain': 'purchase_request', 'amount_field': 'estimated_cost'}</attribute>
+            </xpath>
+            <xpath expr="//button[@name='button_to_approve']" position="attributes">
+                <attribute name="context">{'validate_analytic': True}</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="purchase_request_line_tree_analytic_domain" model="ir.ui.view">
+        <field name="name">purchase.request.line.tree.analytic.domain</field>
+        <field name="model">purchase.request.line</field>
+        <field name="inherit_id" ref="purchase_request.purchase_request_line_tree"/>
+        <field name="arch" type="xml">
+            <field name="analytic_distribution" position="attributes">
+                <attribute name="options">{'product_field': 'product_id', 'business_domain': 'purchase_request', 'amount_field': 'estimated_cost'}</attribute>
+            </field>
+        </field>
+    </record>
+
+    <record id="purchase_request_line_form_analytic_domain" model="ir.ui.view">
+        <field name="name">purchase.request.line.form.analytic.domain</field>
+        <field name="model">purchase.request.line</field>
+        <field name="inherit_id" ref="purchase_request.purchase_request_line_form"/>
+        <field name="arch" type="xml">
+            <field name="analytic_distribution" position="attributes">
+                <attribute name="options">{'product_field': 'product_id', 'business_domain': 'purchase_request', 'amount_field': 'estimated_cost'}</attribute>
+            </field>
+        </field>
+    </record>
+
+    <record id="purchase_request_line_details_analytic_domain" model="ir.ui.view">
+        <field name="name">purchase.request.line.details.analytic.domain</field>
+        <field name="model">purchase.request.line</field>
+        <field name="inherit_id" ref="purchase_request.view_purchase_request_line_details"/>
+        <field name="arch" type="xml">
+            <field name="analytic_distribution" position="attributes">
+                <attribute name="options">{'product_field': 'product_id', 'business_domain': 'purchase_request', 'amount_field': 'estimated_cost'}</attribute>
+            </field>
+        </field>
+    </record>
+
+</odoo>

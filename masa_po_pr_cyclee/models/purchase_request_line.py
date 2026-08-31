@@ -41,3 +41,11 @@ class PurchaseRequestLine(models.Model):
                             "department_id": line.department_id.id,
                     })
                     line.analytic_distribution = distribution_model._get_distribution(arguments) or False
+
+    def _validate_analytic_distribution(self):
+            for line in self:
+                    line._validate_distribution(
+                            product=line.product_id.id,
+                            business_domain="purchase_request",
+                            company_id=line.company_id.id,
+                    )

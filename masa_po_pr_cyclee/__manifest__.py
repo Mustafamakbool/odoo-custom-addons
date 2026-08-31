@@ -18,6 +18,7 @@
     ],
     "data": [
         'views/purchase_request_line.xml',
+        'views/analytic_business_domain.xml',
 
 ],
     "installable": True,

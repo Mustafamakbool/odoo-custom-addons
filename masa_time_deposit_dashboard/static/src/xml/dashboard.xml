@@ -3,14 +3,53 @@
     <t t-name="masa_time_deposit_dashboard.Dashboard">
         <div class="o_td_dashboard">
             <div class="o_td_filter">
-                <span class="o_td_filter_label">From</span>
-                <div class="o_td_date">
-                    <DateTimeInput type="'date'" value="state.date_from" onChange.bind="onFromChange" placeholder="'From date'"/>
+                <!-- Period dropdown (Start Date) -->
+                <div class="o_td_dd">
+                    <button class="btn btn-light o_td_dd_btn" t-on-click="togglePeriodMenu">
+                        <i class="fa fa-calendar me-1"/><t t-esc="periodLabel"/><i class="fa fa-caret-down ms-2"/>
+                    </button>
+                    <div class="o_td_dd_menu" t-if="state.showPeriod">
+                        <t t-foreach="periods" t-as="p" t-key="p.key">
+                            <div class="o_td_dd_item" t-att-class="{ o_td_active: state.period === p.key }"
+                                 t-on-click="() => this.selectPeriod(p.key)">
+                                <t t-esc="p.label"/>
+                            </div>
+                        </t>
+                        <div class="o_td_dd_custom" t-if="state.period === 'custom'">
+                            <div class="o_td_cust_row">
+                                <span>From</span>
+                                <div class="o_td_date"><DateTimeInput type="'date'" value="state.date_from" onChange.bind="onFromChange" placeholder="'From'"/></div>
+                            </div>
+                            <div class="o_td_cust_row">
+                                <span>To</span>
+                                <div class="o_td_date"><DateTimeInput type="'date'" value="state.date_to" onChange.bind="onToChange" placeholder="'To'"/></div>
+                            </div>
+                            <button class="btn btn-primary btn-sm w-100" t-on-click="applyCustom">Apply</button>
+                        </div>
+                    </div>
                 </div>
-                <span class="o_td_filter_label">To</span>
-                <div class="o_td_date">
-                    <DateTimeInput type="'date'" value="state.date_to" onChange.bind="onToChange" placeholder="'To date'"/>
+
+                <!-- Deposit Type dropdown -->
+                <div class="o_td_dd">
+                    <button class="btn btn-light o_td_dd_btn" t-on-click="toggleTypesMenu">
+                        <i class="fa fa-university me-1"/><t t-esc="bankLabel"/><i class="fa fa-caret-down ms-2"/>
+                    </button>
+                    <div class="o_td_dd_menu" t-if="state.showTypes">
+                        <t t-if="state.data">
+                            <label class="o_td_dd_check" t-foreach="state.data.banks" t-as="b" t-key="b.id">
+                                <input type="checkbox" t-att-checked="isBankSelected(b.id)" t-on-change="() => this.toggleBank(b.id)"/>
+                                <span t-esc="b.name"/>
+                            </label>
+                        </t>
+                    </div>
                 </div>
+
+                <!-- Maturity (End Date) range -->
+                <span class="o_td_filter_label">Maturity</span>
+                <div class="o_td_date"><DateTimeInput type="'date'" value="state.mat_from" onChange.bind="onMatFromChange" placeholder="'From'"/></div>
+                <span class="o_td_filter_label">to</span>
+                <div class="o_td_date"><DateTimeInput type="'date'" value="state.mat_to" onChange.bind="onMatToChange" placeholder="'To'"/></div>
+
                 <button class="btn btn-primary btn-sm" t-on-click="onApply">Apply</button>
                 <button class="btn btn-secondary btn-sm" t-on-click="onClear">Clear</button>
             </div>
